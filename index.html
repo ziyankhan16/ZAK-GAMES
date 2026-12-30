@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ZAK Games">
+<link rel="apple-touch-icon" href="icon.png"><title>ZAK Games</title>
+<style>
+:root{color-scheme:dark;--bg:#030a18;--fg:#eef6ff;--card:#10213f;--pop:#38d5ff}
+
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 ui-rounded,-apple-system,sans-serif;padding:calc(env(safe-area-inset-top) + 20px) 18px 40px;max-width:480px;margin:auto}
+h1{font-size:38px;margin:0 0 4px}
+button{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:16px;border:0;border-bottom:4px solid var(--pop);border-radius:14px;background:var(--card);color:var(--fg);font:600 18px ui-rounded,-apple-system,sans-serif;text-align:left}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g button{margin:0;min-height:84px}
+#q{font-size:23px;font-weight:700;margin:28px 0;white-space:pre-line}
+.ok{background:#1f9d62!important;color:#fff}.no{background:#d64545!important;color:#fff}
+.logo{display:block;width:80%;margin:0 auto;border-radius:24px}.home{width:auto;margin:0 0 0 auto;padding:8px 14px}.art{font-size:84px;line-height:150px;width:150px;margin:10px auto 6px;border-radius:50%;text-align:center;background:linear-gradient(135deg,#1673b8,#8b3fd1)}.cap{text-align:center;margin:0;font-weight:700;color:var(--pop)}#q{text-align:center}#o button{text-align:center}
+</style></head><body><main id="m"></main><script>
+const B={
+"Guess the place":"City of canals and gondolas|Venice;Pink City of India|Jaipur;Home of the Eiffel Tower|Paris;Lost Inca city high in the Andes|Machu Picchu;Rose-red city carved in rock, Jordan|Petra;City on two continents, on the Bosphorus|Istanbul;Kerala town famous for backwaters and houseboats|Alappuzha;Kerala hill station known for tea gardens|Munnar;Karnataka ruins of the Vijayanagara capital|Hampi;Australian city with a sail-shaped opera house|Sydney;City of the Christ the Redeemer statue|Rio de Janeiro;Japan's old capital of a thousand shrines|Kyoto;Home of the Colosseum|Rome;City with the Burj Khalifa|Dubai;Mysuru's neighbour district known for coffee|Kodagu;Island nation shaped like a teardrop|Sri Lanka",
+"Guess the logo":"An apple with one bite missing|Apple;A curved tick called the Swoosh|Nike;Golden arches|McDonald's;Four linked rings|Audi;A three-pointed star in a circle|Mercedes-Benz;A green two-tailed siren|Starbucks;A blue bird, used until 2023|Twitter;A white play triangle on red|YouTube;A green robot head|Android;A prancing black horse on yellow|Ferrari;A charging bull, on sports cars|Lamborghini;A leaping wild cat on sportswear|Puma;Three parallel stripes|Adidas;A ghost on yellow|Snapchat;A white paper plane on blue|Telegram;A green crocodile on shirts|Lacoste",
+"Guess the brand":"Maker of the Galaxy phones|Samsung;Indian dairy brand with a girl in a polka-dot dress|Amul;Danish company of interlocking toy bricks|Lego;Swedish flat-pack furniture giant|IKEA;Maker of the PlayStation|Sony;Company behind Windows|Microsoft;Indian group that owns Jaguar Land Rover|Tata;Maker of the Maggi noodles|Nestlé;Chennai-born tyre maker|MRF;India's famous glucose biscuit with a child on the pack|Parle-G;Maker of the Kindle|Amazon;Maker of GeForce graphics chips|NVIDIA;Japanese maker of the Corolla|Toyota;Company behind the Walkman's rival, the iPod|Apple;Bengaluru IT firm co-founded by Narayana Murthy|Infosys;Indian company behind the Classic 350 motorcycle|Royal Enfield",
+"General knowledge":"Largest planet?|Jupiter;Capital of Australia?|Canberra;Longest river in Africa?|Nile;Who wrote the Indian national anthem?|Rabindranath Tagore;Gas plants absorb?|Carbon dioxide;Hardest natural material?|Diamond;Largest ocean?|Pacific;First person on the Moon?|Neil Armstrong;Chemical symbol Au stands for?|Gold;Smallest prime number?|2;National aquatic animal of India?|River dolphin;Who created Python?|Guido van Rossum;Organ that pumps blood?|Heart;Capital of Japan?|Tokyo;Instrument that measures earthquakes?|Seismograph;Classical dance-drama of Kerala with painted faces?|Kathakali",
+"Missing word":"A ___ in time saves nine|stitch;Actions speak louder than ___|words;Don't count your ___ before they hatch|chickens;The early bird catches the ___|worm;All that glitters is not ___|gold;Rome was not built in a ___|day;When in Rome, do as the ___ do|Romans;Practice makes a person ___|perfect;Too many cooks spoil the ___|broth;Every cloud has a silver ___|lining;Look before you ___|leap;Birds of a feather flock ___|together;Honesty is the best ___|policy;Where there is a will, there is a ___|way;Strike while the iron is ___|hot;A friend in need is a friend ___|indeed",
+"True or false":"Honey can stay edible for years.|True;An octopus has three hearts.|True;The Sun is a planet.|False;Bananas are botanically berries.|True;Sound travels through a vacuum.|False;A shark is a mammal.|False;Venus is the hottest planet.|True;Humans have 206 bones as adults.|True;Lightning never strikes the same place twice.|False;Water expands when it freezes.|True;Spiders are insects.|False;Light from the Sun takes about 8 minutes to reach us.|True;Bats are blind.|False;India's Chandrayaan-3 landed near the Moon's south pole.|True;Goldfish memory lasts only three seconds.|False;The Pacific is smaller than the Atlantic.|False"};
+const M=["Simple maths","Number puzzle"],$=x=>document.getElementById(x),R=n=>Math.floor(Math.random()*n),mix=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={seen:{},best:0};try{S=JSON.parse(localStorage.getItem("zak"))||S}catch(e){}
+const save=()=>{try{localStorage.setItem("zak",JSON.stringify(S))}catch(e){}};
+function btn(t,f,p){const b=document.createElement("button");b.textContent=t;b.onclick=f;(p||$("m")).append(b);return b}
+const left=c=>B[c].split(";").filter(x=>!S.seen[x]);
+function home(){clearTimeout(T);$("m").innerHTML=`<img class="logo" src="logo.jpg" alt="ZAK Games"><p>Best score: ${S.best}</p><div class="g" id="g"></div>`;
+$("m").insertBefore(btn("▶ Play jumbled (all games)",()=>start()),$("g"));[...M,...Object.keys(B)].forEach(c=>{const n=B[c]?left(c).length:"∞";btn(c+" ("+n+")",()=>start(c),$("g")).disabled=!n})}
+function gen(c){let q,a;do{if(c==M[0]){const x=R(40)+3,y=R(12)+2,z=R(30)+1,t=R(3);q=[`${x} + ${y} × ${z}`,`${x} × ${y} − ${z}`,`${x*y} ÷ ${y} + ${z}`][t];a=[x+y*z,x*y-z,x+z][t]}
+else{const s=R(200)+1,d=R(30)+2,t=R(3),v=[0,1,2,3,4].map(i=>t==0?s+i*d:t==1?s*2**i:s+d*i*i);a=v.pop();q="What comes next?\n"+v.join(", ")+", ?"}}while(S.seen[q]);
+const o=new Set([a]);while(o.size<4)o.add(a+R(21)-10);return{k:q,q,a:""+a,o:[...o].map(String)}}
+function pick(c){if(M.includes(c))return gen(c);const l=left(c);if(!l.length)return;const k=l[R(l.length)],[q,a]=k.split("|");
+const others=[...new Set(B[c].split(";").map(x=>x.split("|")[1]))].filter(x=>x!=a);return{k,q,a,o:c=="True or false"?["True","False"]:[a,...mix(others).slice(0,3)]}}
+const ART={"Simple maths":"➗","Number puzzle":"🧩","Guess the place":"🗺️","Guess the logo":"🔍","Guess the brand":"🛍️","General knowledge":"🌍","Missing word":"✏️","True or false":"⚖️"};let G,T;function start(c){G={c,deck:[],n:0,score:0};next()}
+function next(){if(!G.c&&!G.deck.length)G.deck=mix([...M,...Object.keys(B).filter(c=>left(c).length)]);const c=G.c||G.deck.pop(),x=G.n<10&&pick(c);if(!x)return end();
+G.n++;S.seen[x.k]=1;save();$("m").innerHTML=`<div class="art">${ART[c]}</div><p class="cap">${c}</p><div id="q"></div><div id="o"></div>`;$("q").textContent=x.q;
+const h=btn("🏠",home);h.className="home";$("m").insertBefore(h,$("m").firstChild);
+const bs=mix(x.o).map(t=>btn(t,e=>{bs.forEach(b=>{b.disabled=1;if(b.textContent==x.a)b.className="ok"});
+if(t==x.a)G.score+=10;else e.target.className="no";T=setTimeout(next,1200)},$("o")))}
+function end(){S.best=Math.max(S.best,G.score);save();$("m").innerHTML=`<h1>${G.score} points</h1><p>Round complete.</p>`;btn("Play again",()=>start(G.c));btn("Choose another game",home)}
+home();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
